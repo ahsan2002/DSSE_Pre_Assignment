@@ -23,7 +23,6 @@ def calculate_metrics(repo_path, target_issues):
 
             # 2. Calculate DMM Metrics
             # DMM is the average of unit size, complexity, and interfacing
-            # Note: PyDriller may return None if the metric cannot be calculated for a commit
             dmm_unit_size = commit.dmm_unit_size or 0
             dmm_complexity = commit.dmm_unit_complexity or 0
             dmm_interfacing = commit.dmm_unit_interfacing or 0
@@ -39,13 +38,12 @@ def calculate_metrics(repo_path, target_issues):
     avg_dmm_metrics = total_dmm_score / total_commits
 
     return {
-        "Total Commits Found": total_commits,
+        "Total Commits Analyzed": total_commits,
         "Total Unique Files": len(unique_files),
-        "Average Unique File Changes": round(avg_unique_files, 4),
-        "Average DMM Metrics Score": round(avg_dmm_metrics, 4)
+        "Average Number of Files Changed": round(avg_unique_files, 4),
+        "Average DMM Metrics": round(avg_dmm_metrics, 4)
     }
 
-# Execute and Print Results
 results = calculate_metrics(repo_url, issue_ids)
 for key, value in results.items():
     print(f"{key}: {value}")
